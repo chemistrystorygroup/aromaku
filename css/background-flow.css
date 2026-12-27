@@ -1,0 +1,103 @@
+/* ==========================================================
+   AROMAKU — SHARED CONTINUOUS BACKGROUND
+   Sections remain visually distinct, while the pattern lives
+   on one shared page canvas and never restarts per section.
+   ========================================================== */
+html {
+  background: #fbfaf7;
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+  background: transparent !important;
+  overflow-x: clip;
+}
+
+/* One continuous canvas behind every section. Fixed to the
+   viewport so section transitions never reset the artwork. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: #fbfaf7;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 1000' fill='none'%3E%3Cpath d='M-160 180 C110 40 280 310 560 180 S1010 55 1600 190' stroke='%2307182D' stroke-width='1.15' opacity='.075'/%3E%3Cpath d='M-160 226 C110 86 280 356 560 226 S1010 101 1600 236' stroke='%23D4A72C' stroke-width='1' opacity='.095'/%3E%3Cpath d='M-180 660 C100 500 340 820 650 650 S1120 500 1610 665' stroke='%2307182D' stroke-width='1' opacity='.055'/%3E%3Cpath d='M-180 710 C100 550 340 870 650 700 S1120 550 1610 715' stroke='%23D4A72C' stroke-width='1' opacity='.075'/%3E%3Ccircle cx='1190' cy='390' r='116' stroke='%2307182D' stroke-width='1' opacity='.045'/%3E%3Ccircle cx='190' cy='820' r='148' stroke='%23D4A72C' stroke-width='1' opacity='.05'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 9% 15%, rgba(212,167,44,.055), transparent 36%),
+    radial-gradient(ellipse at 92% 78%, rgba(7,24,45,.035), transparent 38%),
+    radial-gradient(rgba(7,24,45,.045) .7px, transparent .7px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 25px 25px;
+  background-position: center center, center, center, 0 0;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+}
+
+/* Section surfaces are translucent: they separate content without
+   painting over or restarting the shared background pattern. */
+.section,
+.page-header,
+.contact-cards-section,
+.products-section,
+.about-profile,
+.partnership-types {
+  background-color: rgba(255,255,255,.48) !important;
+  background-image: none !important;
+  position: relative;
+  isolation: isolate;
+}
+
+.section--light,
+.section:nth-of-type(even),
+.page-header {
+  background-color: rgba(246,244,238,.58) !important;
+}
+
+/* Quiet section separators: clear boundaries, no hard visual breaks. */
+.section:not(.hero):not(.cta-section):not(.contact-cta-section)::before,
+.page-header::before,
+.contact-cards-section::before,
+.products-section::before,
+.about-profile::before,
+.partnership-types::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: max(22px, calc((100% - 1160px) / 2));
+  right: max(22px, calc((100% - 1160px) / 2));
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(7,24,45,.10) 20%, rgba(212,167,44,.24) 50%, rgba(7,24,45,.10) 80%, transparent);
+  z-index: 2;
+}
+
+/* Keep the original full-bleed visual sections untouched. */
+.featured,
+.partnership,
+.cta-section,
+.contact-cta-section {
+  isolation: isolate;
+}
+
+/* Local pattern classes no longer create independent pattern tiles. */
+.bg-pattern::after,
+.bg-dots::after,
+.bg-lines::after {
+  content: none !important;
+  background: none !important;
+}
+
+@media (max-width: 768px) {
+  body::before {
+    background-size: auto 100%, 100% 100%, 100% 100%, 22px 22px;
+  }
+  .section:not(.hero):not(.cta-section):not(.contact-cta-section)::before,
+  .page-header::before,
+  .contact-cards-section::before,
+  .products-section::before,
+  .about-profile::before,
+  .partnership-types::before {
+    left: 18px;
+    right: 18px;
+  }
+}
